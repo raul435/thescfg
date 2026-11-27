@@ -14,6 +14,9 @@
     .membership-details ul { list-style: none; }
     .membership-details li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
     .membership-details li::before { content: '✓'; color: var(--chivas-red); font-weight: 900; }
+    .sponsor-box { margin-top: 80px; background: var(--chivas-gray); padding: 60px; border-radius: 16px; text-align: center; }
+    .sponsor-box h2 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4vw, 44px); line-height: 1; color: var(--chivas-blue); margin-bottom: 16px; text-transform: uppercase; }
+    @media (max-width: 600px) { .sponsor-box { margin-top: 56px; padding: 40px 24px; } }
   </style>
 </head>
 <body>
@@ -55,7 +58,7 @@
 
   <header class="section" style="background: var(--chivas-blue); color: white; text-align: center; padding: 100px 0;">
     <div class="container">
-      <h1 style="font-size: 3.5rem; text-transform: uppercase; margin-bottom: 20px;">Join the Club</h1>
+      <h1 style="font-family: var(--display); font-weight: 800; font-size: clamp(52px, 8vw, 96px); line-height: .95; text-transform: uppercase; margin-bottom: 20px;">Join the Club</h1>
       <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.8;">Explore our membership options and become part of Southern California's premier footballing group.</p>
     </div>
   </header>
@@ -117,8 +120,8 @@
         </div>
       </div>
 
-      <div style="margin-top: 80px; background: var(--chivas-gray); padding: 60px; border-radius: 8px; text-align: center;">
-        <h2 style="color: var(--chivas-blue); margin-bottom: 20px; text-transform: uppercase;">Become a Sponsor</h2>
+      <div class="sponsor-box">
+        <h2>Become a Sponsor</h2>
         <p style="max-width: 600px; margin: 0 auto 30px; color: #555;">Support grassroots football and gain exposure for your brand by becoming an official sponsor of TSCFG.</p>
         <a href="register.html" class="btn btn-outline" style="border: 2px solid var(--chivas-red); background: transparent; color: var(--chivas-red);">Inquire About Sponsorship</a>
       </div>
