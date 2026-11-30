@@ -311,3 +311,17 @@ html.lang-loading body { visibility: hidden; }
   .support-hero { padding: 64px 0; }
   .sponsor-contact, .sponsor-contact .pill { width: 100%; }
 }
+
+/* Program pages (academy, mens, goalkeepers): intro box, photo, success stories, event cards */
+.info-box { margin: 30px 0; background: var(--chivas-gray); padding: 28px 30px; border-left: 8px solid var(--red); border-radius: 0 16px 16px 0; }
+.program-photo { width: 100%; border-radius: 16px; box-shadow: 12px 12px 0 var(--green-700); }
+.story-card { background: #fff; padding: 30px; border-radius: 16px; border: 1px solid var(--line-2); border-left: 5px solid var(--red); }
+.story-card h4 { color: var(--green-700); }
+.story-quote { font-style: italic; margin: 15px 0; color: var(--muted); }
+.status-chip { display: inline-block; background: var(--green-700); color: #fff; padding: 5px 12px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; }
+.event-card { border-top: 5px solid var(--green-700); margin-bottom: 20px; }
+.event-card .card-body { padding: 25px; }
+@media (max-width: 600px) {
+  .program-photo { box-shadow: 8px 8px 0 var(--green-700); }
+  .info-box, .story-card { padding: 22px; }
+}
