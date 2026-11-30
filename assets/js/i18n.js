@@ -97,7 +97,6 @@
     "Master the box with performance-level training specifically for the modern goalkeeper.": "Domina el área con entrenamiento de alto rendimiento diseñado para el portero moderno.",
     "GK Specific Technique": "Técnica específica de portero",
     "Distribution & Positioning": "Distribución y colocación",
-    "Video Analysis Sessions": "Sesiones de análisis de video",
     "Mental Conditioning": "Preparación mental",
     "Select Goalkeepers": "Elegir Porteros",
     "Latest news": "Últimas noticias",
