@@ -90,6 +90,9 @@ a:hover { color: var(--green-700); }
 .empty { color: var(--muted); padding: 8px 0; }
 
 /* Programs */
+.announce { padding-top: 64px; }
+.announce img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 24px 60px rgba(15,36,23,.18); }
+.announce + .programs { padding-top: 64px; }
 .programs { padding-top: 100px; padding-bottom: 40px; }
 .programs .h-xl, .news .h-xl { margin-bottom: 40px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
