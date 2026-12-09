@@ -208,6 +208,7 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .panel { padding: 20px; }
   .match-grid, .news-grid { grid-template-columns: 1fr; }
   .programs, .news { padding-top: 64px; }
+  .announce { padding-top: 40px; }
   .gallery { padding-top: 40px; }
   .carousel { aspect-ratio: 4/3; border-radius: 16px; }
   .carousel-btn { width: 40px; height: 40px; font-size: 26px; }
@@ -247,8 +248,8 @@ a:focus-visible, button:focus-visible {
 .section-bg-gray { background: var(--chivas-gray); }
 .section-title { display: block; font-family: var(--display); font-size: clamp(36px, 5vw, 56px); line-height: .95; font-weight: 800; text-transform: uppercase; color: var(--ink); margin-bottom: 36px; }
 .section-title::after { content: ''; display: block; width: 64px; height: 5px; background: var(--red); margin-top: 14px; border-radius: 3px; }
-.section h3, .section h4 { font-family: var(--display); text-transform: uppercase; line-height: 1.1; color: var(--ink); }
-.section h3 { font-size: 30px; margin-bottom: 10px; }
+.section .section-sub, .section h3, .section h4 { font-family: var(--display); text-transform: uppercase; line-height: 1.1; color: var(--ink); }
+.section .section-sub, .section h3 { font-size: 30px; margin-bottom: 10px; }
 .section h4 { font-size: 24px; margin-bottom: 8px; }
 .section p + p { margin-top: 10px; }
 
@@ -316,15 +317,16 @@ html.lang-loading body { visibility: hidden; }
 }
 
 /* Program pages (academy, mens, goalkeepers): intro box, photo, success stories, event cards */
+.info-box h3, .story-card h3 { font-size: 24px; margin-bottom: 8px; }
 .info-box { margin: 30px 0; background: var(--chivas-gray); padding: 28px 30px; border-left: 8px solid var(--red); border-radius: 0 16px 16px 0; }
 .program-photo { width: 100%; border-radius: 16px; box-shadow: 12px 12px 0 var(--green-700); }
-.story-card { background: #fff; padding: 30px; border-radius: 16px; border: 1px solid var(--line-2); border-left: 5px solid var(--red); }
-.story-card h4 { color: var(--green-700); }
+.story-card { align-self: start; background: #fff; padding: 30px; border-radius: 16px; border: 1px solid var(--line-2); border-left: 5px solid var(--red); }
+.story-card h3 { color: var(--green-700); }
 .story-quote { font-style: italic; margin: 15px 0; color: var(--muted); }
 .status-chip { display: inline-block; background: var(--green-700); color: #fff; padding: 5px 12px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; }
 .event-card { border-top: 5px solid var(--green-700); margin-bottom: 20px; }
 .event-card .card-body { padding: 25px; }
 @media (max-width: 600px) {
-  .program-photo { box-shadow: 8px 8px 0 var(--green-700); }
+  .program-photo { box-shadow: 8px 8px 0 var(--green-700); width: calc(100% - 8px); }
   .info-box, .story-card { padding: 22px; }
 }
