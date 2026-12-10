@@ -214,6 +214,8 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .carousel-btn { width: 40px; height: 40px; font-size: 26px; }
   .carousel-btn.prev { left: 10px; }
   .carousel-btn.next { right: 10px; }
+  .carousel-dots { gap: 2px; }
+  .carousel-dots button { width: 18px; }
   .memberships { padding: 64px 0; margin-top: 56px; }
   .club { gap: 40px; padding-top: 56px; padding-bottom: 64px; grid-template-columns: 1fr; }
   .club-photo { box-shadow: 12px 12px 0 var(--red); margin-right: 12px; }
