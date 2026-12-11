@@ -1,30 +1,14 @@
 {
-  "matches": [
-    {
-      "id": 1,
-      "category": "mens",
-      "title": "Men's First Team vs SoCal Rivals",
-      "location": "TSCFG Home Ground",
-      "date": "2026-06-06",
-      "time": "16:00",
-      "details": "High stakes match against our local rivals."
-    },
-    {
-      "id": 2,
-      "category": "womens",
-      "title": "Women's Team vs Coastal FC",
-      "location": "Away Ground",
-      "date": "2026-06-07",
-      "time": "10:00",
-      "details": "First away game of the season."
-    }
-  ],
+  "matches": [],
   "news": [
     {
-      "id": 1,
-      "headline": "Practice Highlights I",
-      "content": "Performance training session focusing on finishing.",
-      "video_url": "assets/videos/video1.mp4"
+      "id": 2,
+      "headline": "TSCFG Tryouts: Wednesday, January 6",
+      "content": "Every spot is up for grabs. Come show us what you've got at Big League Dreams, Cathedral City. Academy (ages 12–15) at 6:30 PM, Goalkeepers at 7:30 PM, First Team at 8:30 PM.",
+      "media_url": "assets/images/mens-banner.jpg",
+      "link_url": "memberships.html",
+      "link_label": "Register now",
+      "media_alt": "TSCFG players and coaches posing together on the training field at night"
     }
   ],
   "galleries": {

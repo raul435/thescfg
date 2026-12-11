@@ -144,6 +144,9 @@ a:hover { color: var(--green-700); }
 .news-body { padding: 24px; }
 .news-body h3 { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.1; margin: 6px 0 8px; }
 .news-body p { color: var(--muted); }
+.news-link { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s; }
+.news-link:hover { background: var(--ink); }
+.news-link:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* The club */
 .club { padding-top: 80px; padding-bottom: 100px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px; align-items: center; }
@@ -214,8 +217,9 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .carousel-btn { width: 40px; height: 40px; font-size: 26px; }
   .carousel-btn.prev { left: 10px; }
   .carousel-btn.next { right: 10px; }
-  .carousel-dots { gap: 2px; }
-  .carousel-dots button { width: 18px; }
+  .carousel-dots { gap: 1px; }
+  .carousel-dots button { width: 14px; }
+  .carousel-dots button::after { width: 8px; height: 8px; }
   .memberships { padding: 64px 0; margin-top: 56px; }
   .club { gap: 40px; padding-top: 56px; padding-bottom: 64px; grid-template-columns: 1fr; }
   .club-photo { box-shadow: 12px 12px 0 var(--red); margin-right: 12px; }
