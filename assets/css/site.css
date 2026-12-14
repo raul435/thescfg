@@ -186,7 +186,7 @@ footer { background: var(--green-900); color: #fff; padding: 64px 0 24px; }
 footer p, footer a { color: var(--footer-text); }
 footer p { max-width: 340px; }
 footer a:hover { color: #fff; }
-footer h4 { font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; color: var(--red-light); }
+footer h3 { font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; color: var(--red-light); }
 footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .copyright { border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px; font-size: 13px; color: var(--footer-text); }
 
@@ -208,6 +208,7 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .hero { min-height: 0; }
   .hero .container { padding-top: 56px; padding-bottom: 120px; }
   .hero p { font-size: 17px; }
+  .hero .btn-row .pill { flex: 1 1 100%; }
   .panel { padding: 20px; }
   .match-grid, .news-grid { grid-template-columns: 1fr; }
   .programs, .news { padding-top: 64px; }
@@ -225,6 +226,8 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .club-photo { box-shadow: 12px 12px 0 var(--red); margin-right: 12px; }
   .join { padding: 64px 20px; }
   .sponsor .pill { width: 100%; }
+  footer ul { gap: 0; }
+  footer ul a { display: inline-block; padding: 10px 0; }
 }
 
 /* Accessibility: keyboard focus and reduced motion */
@@ -294,7 +297,7 @@ a:focus-visible, button:focus-visible {
 .lang-toggle svg { flex: none; }
 html.lang-loading body { visibility: hidden; }
 @media (max-width: 600px) {
-  .nav-links .lang-toggle { padding: 6px 14px; margin-bottom: 10px; }
+  .nav-links .lang-toggle { padding: 6px 14px; margin: 5px 0; }
 }
 
 /* Support the Club page (support.html) */
