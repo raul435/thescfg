@@ -149,21 +149,16 @@ module.exports = async (req, res) => {
 
       // Registrations: save to the database FIRST, then email. A failed email must never lose a sign-up.
       if (type === 'registrations') {
-        if (!usingDB) {
-          console.error('Registration not saved: database unavailable');
-          return res.status(503).json({ error: 'We could not save your registration right now. Please try again in a minute, or email tscfg.egp@gmail.com.' });
+        const FAIL = 'We could not send your registration right now. Please try again in a minute, or email tscfg.egp@gmail.com.';
+        let saved = false, emailed = false;
+        if (usingDB) {
+          try { await kvRequest('/set/site_data', 'POST', siteData); saved = true; }
+          catch (e) { console.error('Registration DB save failed:', e.message); }
         }
-        try {
-          await kvRequest('/set/site_data', 'POST', siteData);
-        } catch (e) {
-          console.error('Registration DB save failed:', e.message);
-          return res.status(503).json({ error: 'We could not save your registration right now. Please try again in a minute, or email tscfg.egp@gmail.com.' });
-        }
-        try {
-          await sendEmail(item);
-        } catch (emailErr) {
-          console.error('Registration saved, but email failed:', emailErr.message);
-        }
+        try { emailed = !!(await sendEmail(item)); }
+        catch (emailErr) { console.error('Registration email failed:', emailErr.message); }
+        // Only confirm to the visitor if the sign-up reached the club somewhere (database or email).
+        if (!saved && !emailed) return res.status(503).json({ error: FAIL });
         return res.status(200).json({ success: true });
       }
 
