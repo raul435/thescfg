@@ -81,8 +81,9 @@ const sendEmail = async (registration) => {
 };
 
 module.exports = async (req, res) => {
-  const DB_URL = process.env.KV_REST_API_URL || "https://pure-rabbit-143044.upstash.io";
-  const DB_TOKEN = process.env.KV_REST_API_TOKEN || "gQAAAAAAAi7EAAIgcDJjZDJmZjBkNDIwZTk0YzQwYTBhNzlhN2E1NjhmZTkxZA";
+  // Database settings live in Vercel env vars (never in code: this repo is public).
+  const DB_URL = (process.env.KV_REST_API_URL || '').trim();
+  const DB_TOKEN = (process.env.KV_REST_API_TOKEN || '').trim();
 
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
@@ -125,7 +126,9 @@ module.exports = async (req, res) => {
     if (!siteData) siteData = getLocalData();
 
     if (req.method === 'GET') {
-      return res.status(200).json(siteData);
+      // Registrations hold personal data (name, DOB, phone, email): never send them to the browser.
+      const { registrations, ...publicData } = siteData;
+      return res.status(200).json(publicData);
     }
 
     if (req.method === 'POST') {
@@ -142,19 +145,26 @@ module.exports = async (req, res) => {
         const newItem = { id: Date.now(), ...item };
         siteData[type].push(newItem);
 
-        if (type === 'registrations') {
-          try {
-            await sendEmail(item);
-          } catch (emailErr) {
-            console.error('Email failed:', emailErr.message);
-            // We'll return the error message so the user can see it in the alert
-            return res.status(200).json({ 
-              success: true, 
-              emailError: emailErr.message,
-              note: 'Registration saved, but email failed.' 
-            });
-          }
+      }
+
+      // Registrations: save to the database FIRST, then email. A failed email must never lose a sign-up.
+      if (type === 'registrations') {
+        if (!usingDB) {
+          console.error('Registration not saved: database unavailable');
+          return res.status(503).json({ error: 'We could not save your registration right now. Please try again in a minute, or email tscfg.egp@gmail.com.' });
         }
+        try {
+          await kvRequest('/set/site_data', 'POST', siteData);
+        } catch (e) {
+          console.error('Registration DB save failed:', e.message);
+          return res.status(503).json({ error: 'We could not save your registration right now. Please try again in a minute, or email tscfg.egp@gmail.com.' });
+        }
+        try {
+          await sendEmail(item);
+        } catch (emailErr) {
+          console.error('Registration saved, but email failed:', emailErr.message);
+        }
+        return res.status(200).json({ success: true });
       }
 
       saveLocalData(siteData);

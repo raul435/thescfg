@@ -141,6 +141,7 @@
 
     // Academy page
     "Grassroots Formation": "Formación de base",
+    "Grassroots": "Fútbol base",
     "Our Boys Academy is the foundation of long-term success. We focus on individual technique, tactical understanding, and the physical conditioning necessary for high-level competition. Our environment fosters discipline, teamwork, and a passion for the beautiful game.": "Nuestra Academia Juvenil es la base del éxito a largo plazo. Nos enfocamos en la técnica individual, la comprensión táctica y la preparación física necesaria para competir a alto nivel. Nuestro ambiente fomenta la disciplina, el trabajo en equipo y la pasión por el fútbol.",
     "Academy Membership Details": "Detalles de la membresía de la academia",
     "Our Academy membership provides a pathway for young athletes to transition from grassroots to performance competitive football.": "La membresía de la academia ofrece a los atletas jóvenes un camino para pasar del fútbol de base al fútbol competitivo de alto rendimiento.",

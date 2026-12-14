@@ -142,9 +142,8 @@
         }
       } catch (error) {
         console.error('Error:', error);
-        // Fallback for local testing if API isn't running
-        document.getElementById('registration-form').style.display = 'none';
-        document.getElementById('success-message').style.display = 'block';
+        // Never show "Registration Received" unless the server confirmed it was saved
+        alert('We could not send your registration. Please check your connection and try again, or email tscfg.egp@gmail.com.');
       }
     });
   </script>
