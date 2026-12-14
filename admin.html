@@ -339,7 +339,7 @@
         
         <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap;">
           <button class="tab-btn btn" onclick="showSection('main')" id="btn-main">Main</button>
-          <button class="tab-btn btn" onclick="showSection('mens')" id="btn-mens">Mens</button>
+          <button class="tab-btn btn" onclick="showSection('mens')" id="btn-mens">Men's</button>
           <button class="tab-btn btn" onclick="showSection('academy')" id="btn-academy">Academy</button>
           <button class="tab-btn btn" onclick="showSection('goalkeepers')" id="btn-goalkeepers">Goalkeepers</button>
         </div>
@@ -361,7 +361,7 @@
         <!-- MENS SECTION -->
         <div id="section-mens" class="admin-tab-content">
           <div class="admin-panel">
-            <h3>Mens Match</h3>
+            <h3>Men's Match</h3>
             <form class="admin-form" onsubmit="handleMatchSubmit(event, 'mens')">
               <input type="text" name="title" placeholder="Opponent" required>
               <input type="text" name="location" placeholder="Location" required>
@@ -371,7 +371,7 @@
             </form>
           </div>
           <div class="admin-panel" style="margin-top:20px;background:var(--chivas-blue);color:white;">
-            <h3>Mens Gallery</h3>
+            <h3>Men's Gallery</h3>
             <form class="admin-form" onsubmit="handleGallerySubmit(event, 'mens')">
               <input type="file" name="photo" accept="image/*" required>
               <button type="submit" class="btn">Upload</button>
