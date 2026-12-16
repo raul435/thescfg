@@ -98,6 +98,13 @@
       <p>Thank you for your interest in TSCFG. We have received your information and a representative will contact you within 24-48 hours via email or phone.</p>
       <a href="index.html" class="btn" style="display: inline-block; width: auto; margin-top: 20px;">Back to Home</a>
     </div>
+
+    <div id="email-fallback" class="success-msg">
+      <h3>One last step</h3>
+      <p>Our online form is having trouble right now. Tap the button below to send your registration to our team by email. Your details are already filled in, so just press send.</p>
+      <a id="email-fallback-link" href="mailto:tscfg.egp@gmail.com" class="btn" style="display: inline-block; width: auto; margin-top: 20px;">Send Registration by Email</a>
+      <p style="margin-top: 16px; font-size: 0.9rem;">No email app? Write to <strong>tscfg.egp@gmail.com</strong> with your name, membership, date of birth, phone and email.</p>
+    </div>
   </div>
 
   <footer class="footer-simple">
@@ -138,14 +145,37 @@
           document.getElementById('success-message').style.display = 'block';
           window.scrollTo(0, 0);
         } else {
-          alert('Error: ' + (result.error || 'Unknown error'));
+          console.error('Registration API error:', result.error);
+          showEmailFallback(data.item);
         }
       } catch (error) {
         console.error('Error:', error);
         // Never show "Registration Received" unless the server confirmed it was saved
-        alert('We could not send your registration. Please check your connection and try again, or email tscfg.egp@gmail.com.');
+        showEmailFallback(data.item);
       }
     });
+
+    // If the server can't take the registration, let the visitor send it by email in one tap.
+    function showEmailFallback(item) {
+      const labels = { boys: 'Boys', mens: "Men's", goalkeepers: 'Goalkeepers', sponsor: 'Sponsor' };
+      const body = [
+        'NEW TSCFG REGISTRATION',
+        '',
+        'Membership: ' + (labels[item.membership_type] || item.membership_type),
+        'Full name: ' + item.full_name,
+        'Date of birth: ' + item.dob,
+        'Phone: ' + item.phone,
+        'Email: ' + item.email,
+        '',
+        'I agree to the TSCFG Terms and Conditions.'
+      ].join('\n');
+      const subject = 'Registration: ' + item.full_name + ' - TSCFG';
+      document.getElementById('email-fallback-link').href =
+        'mailto:tscfg.egp@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      document.getElementById('registration-form').style.display = 'none';
+      document.getElementById('email-fallback').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
   </script>
 
 </body>
