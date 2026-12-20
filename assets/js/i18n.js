@@ -17,6 +17,10 @@
     "Register | The Southern California Footballing Group": "Inscripción | The Southern California Footballing Group",
     "Terms & Conditions | The Southern California Footballing Group": "Términos y Condiciones | The Southern California Footballing Group",
 
+    // Holiday banner (assets/js/holiday.js, until Jan 7, 2027)
+    "🎄 Happy Holidays from The Coachella Valley's Club!": "🎄 ¡Felices Fiestas de parte del Club del Valle de Coachella!",
+    "Tryouts Wed, Jan 6 · Register now →": "Pruebas: miércoles 6 de enero · Inscríbete ahora →",
+
     // Top bar, menu and footer (every page)
     "Programs ▾": "Programas ▾",
     "Men's Program": "Programa Varonil",
