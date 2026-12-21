@@ -11,23 +11,23 @@
   
   <style>
     .registration-card { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 80px; }
-    .registration-card h2 { color: var(--chivas-blue); text-transform: uppercase; margin-bottom: 30px; border-bottom: 4px solid var(--chivas-red); display: inline-block; padding-bottom: 10px; }
+    .registration-card h1 { color: var(--chivas-blue); text-transform: uppercase; margin-bottom: 30px; border-bottom: 4px solid var(--chivas-red); display: inline-block; padding-bottom: 10px; }
     .form-group { margin-bottom: 20px; }
     .form-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 1rem; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(168,53,42,.25); }
     .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-top: 30px; }
-    .checkbox-group input { width: auto; margin-top: 5px; }
+    .checkbox-group input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; accent-color: var(--red); cursor: pointer; }
     .checkbox-group label { font-weight: 400; text-transform: none; font-size: 0.85rem; color: #666; }
     .success-msg { display: none; background: #e8f5e9; color: #2e7d32; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 80px; }
     .success-msg h3 { margin-bottom: 10px; }
     @media (max-width: 768px) {
     .registration-card { padding: 25px; }
-    .registration-card h2 { font-size: 1.4rem; }
+    .registration-card h1 { font-size: 1.4rem; }
     form > div[style*="grid"] { grid-template-columns: 1fr !important; gap: 0 !important; }
     }
     .registration-card { margin-top: 48px; border-radius: 16px; border: 1px solid var(--line-2); box-shadow: 0 24px 60px rgba(15,36,23,.10); }
-    .registration-card h2 { font-family: var(--display); font-size: clamp(32px, 5vw, 48px); font-weight: 800; color: var(--ink); border-bottom: 5px solid var(--red); }
+    .registration-card h1 { font-family: var(--display); font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.05; color: var(--ink); border-bottom: 5px solid var(--red); }
     .form-group input, .form-group select, .form-group textarea { border: 1px solid var(--line); border-radius: 10px; background: var(--cream-2); }
     .registration-card .btn { display: block; width: 100%; margin-top: 30px; padding: 16px; font-size: 16px; }
     .success-msg { background: #e3efe5; color: var(--green-700); margin-top: 48px; border-radius: 16px; }
@@ -48,7 +48,7 @@
 
   <div class="container">
     <div id="registration-form" class="registration-card">
-      <h2>Membership Registration</h2>
+      <h1>Membership Registration</h1>
       <p style="margin-bottom: 30px; color: #666;">Fill out the form below to join the TSCFG family. Our team will contact you soon with the next steps.</p>
       
       <form id="membershipForm">
