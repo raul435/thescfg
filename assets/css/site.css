@@ -202,7 +202,7 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .top-bar .container { gap: 18px; }
   .brand img { width: 44px; height: 44px; }
   .brand span { font-size: 16px; }
-  .nav-links { font-size: 14px; gap: 0 16px; }
+  .nav-links { font-size: clamp(13px, 3.6vw, 14px); gap: 0 clamp(8px, 2.5vw, 16px); }
   .nav-links a:not(.pill) { padding: 10px 2px; }
   .nav-links .pill { width: 100%; }
   .hero { min-height: 0; }
@@ -225,6 +225,7 @@ footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .club { gap: 40px; padding-top: 56px; padding-bottom: 64px; grid-template-columns: 1fr; }
   .club-photo { box-shadow: 12px 12px 0 var(--red); margin-right: 12px; }
   .join { padding: 64px 20px; }
+  .sponsor { padding-top: 48px; padding-bottom: 48px; }
   .sponsor .pill { width: 100%; }
   footer ul { gap: 0; }
   footer ul a { display: inline-block; padding: 10px 0; }
